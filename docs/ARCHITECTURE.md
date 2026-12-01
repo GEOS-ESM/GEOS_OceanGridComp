@@ -338,6 +338,7 @@ Resource lookup tries the component name as a prefix: `MAPL_GetResource` on a co
   `seawater.F90` if present; `mapl_acg` for imports and exports only.
 - `MOM6_GEOSPlug`: `TYPE SHARED`, depends on `MAPL`, `FMS::fms_r8` and the target `mom6`, which `mom6_cmake/CMakeLists.txt` builds from an explicit
   list of `@mom6` sources (infrastructure `MOM6_INFRA` is `FMS1` or `FMS2`, default `FMS2`). Real-8 flags; installs `mom6_app` to `etc/MOM6`.
+  With CMake 4.5+ and Ninja, LLVM Flang and NVHPC get `-Xflang -fno-reformat` only for `MOM_domains.F90` to avoid line markers in OpenMP continuations.
 - `MIT_GEOS5PlugMod`: returns early with a message if `MIT_CONFIG_ID` is not defined; depends on custom targets `mitgcmuv` and `mitgcmuv_driver`;
   build options by compiler (`build_options.gnu`, `build_options.intel`).
 - The shared-object plug-ins are also listed as `SUBCOMPONENTS`; whether the executable therefore links them is *Unverified:* in the

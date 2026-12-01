@@ -560,6 +560,14 @@ foreach (file ${MOM6_SRCS})
   list (APPEND SRCS ${MOM6_path}/${file})
 endforeach ()
 
+# Flang can emit a #line marker inside an OpenMP !$ continuation. Scope
+# the workaround to this source: -fno-reformat can break fixed-form code.
+if (CMAKE_GENERATOR MATCHES "^Ninja" AND CMAKE_VERSION VERSION_GREATER_EQUAL 4.5.0
+    AND CMAKE_Fortran_COMPILER_ID MATCHES "^(LLVMFlang|NVHPC)$")
+  set_property (SOURCE ${MOM6_path}/src/framework/MOM_domains.F90 APPEND
+    PROPERTY COMPILE_OPTIONS -Xflang -fno-reformat)
+endif ()
+
 set (MOM6_DEPENDENCIES FMS::fms OpenMP::OpenMP_Fortran)
 if (MOM6_USE_STOCHASTIC_PHYSICS)
   list (APPEND MOM6_DEPENDENCIES stochastic_physics)
