@@ -568,6 +568,12 @@ if (CMAKE_GENERATOR MATCHES "^Ninja" AND CMAKE_VERSION VERSION_GREATER_EQUAL 4.5
     PROPERTY COMPILE_OPTIONS -Xflang -fno-reformat)
 endif ()
 
+# NVHPC 26.11ng beta spends hours optimizing this file.
+if (CMAKE_Fortran_COMPILER_ID STREQUAL "NVHPC")
+  set_property (SOURCE ${MOM6_path}/src/parameterizations/lateral/MOM_hor_visc.F90 APPEND
+    PROPERTY COMPILE_OPTIONS -O0)
+endif ()
+
 set (MOM6_DEPENDENCIES FMS::fms OpenMP::OpenMP_Fortran)
 if (MOM6_USE_STOCHASTIC_PHYSICS)
   list (APPEND MOM6_DEPENDENCIES stochastic_physics)
