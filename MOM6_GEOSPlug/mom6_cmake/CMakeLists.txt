@@ -236,6 +236,7 @@ list( APPEND MOM6_SRCS
    src/tracer/DOME_tracer.F90
    src/tracer/dyed_obc_tracer.F90
    src/tracer/dye_example.F90
+   src/tracer/file_dye_tracer.F90
    src/tracer/ideal_age_example.F90
    src/tracer/ISOMIP_tracer.F90
    src/tracer/MARBL_forcing_mod.F90
@@ -251,6 +252,7 @@ list( APPEND MOM6_SRCS
    src/tracer/MOM_tracer_diabatic.F90
    src/tracer/MOM_tracer_flow_control.F90
    src/tracer/MOM_tracer_hor_diff.F90
+   src/tracer/MOM_tracer_numerical_mixing.F90
    src/tracer/MOM_tracer_registry.F90
    src/tracer/MOM_tracer_types.F90
    src/tracer/MOM_tracer_Z_init.F90
